@@ -36,33 +36,17 @@
   }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---- boarding pass hero ---- */
-  header { padding: 56px 0 40px; }
-  .pass {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0,0,0,.45);
-  }
-  .pass-strip {
-    display: flex; flex-wrap: wrap; gap: 6px 22px;
-    justify-content: space-between; align-items: center;
-    padding: 12px 24px;
-    border-bottom: 1px solid var(--line);
-    font-size: 11px; color: var(--dim);
-  }
-  .pass-strip b { color: var(--amber); font-weight: 600; }
-  .pass-main { padding: 40px 24px 20px; text-align: center; }
-  .plane { font-size: 40px; display: block; margin-bottom: 6px; }
+  /* ---- hero ---- */
+  header { padding: 84px 0 48px; text-align: center; }
+  .plane { font-size: 40px; display: block; margin-bottom: 10px; }
   h1 {
     font-family: "Bricolage Grotesque", "Instrument Sans", sans-serif;
-    font-weight: 800; font-size: clamp(44px, 9vw, 76px);
+    font-weight: 800; font-size: clamp(48px, 10vw, 84px);
     line-height: .95; text-wrap: balance; letter-spacing: -0.02em;
   }
-  .tagline { margin: 14px auto 6px; font-size: 18px; color: var(--ink); max-width: 34ch; }
-  .sub { color: var(--dim); font-size: 14px; max-width: 52ch; margin: 0 auto; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 28px 0 8px; }
+  .tagline { margin: 16px auto 8px; font-size: 20px; color: var(--ink); max-width: 34ch; }
+  .sub { color: var(--dim); font-size: 15px; max-width: 52ch; margin: 0 auto; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 30px 0 8px; }
   .btn {
     display: inline-block; padding: 14px 28px; border-radius: 12px;
     font-weight: 600; text-decoration: none; font-size: 16px;
@@ -71,23 +55,7 @@
   .btn-amber:hover { filter: brightness(1.08); }
   .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
   .btn-ghost:hover { border-color: var(--dim); }
-  .fine { font-size: 12px; color: var(--dim); margin-top: 8px; }
-  .perf {
-    border: none; border-top: 2px dashed var(--line);
-    margin: 24px 24px 0; position: relative;
-  }
-  .pass-foot {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; padding: 16px 24px 20px; flex-wrap: wrap;
-  }
-  .barcode {
-    height: 34px; flex: 1; min-width: 160px; max-width: 300px; opacity: .8;
-    background: repeating-linear-gradient(90deg,
-      var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px,
-      transparent 6px 11px, var(--ink) 11px 14px, transparent 14px 17px);
-    border-radius: 2px;
-  }
-  .pass-foot .mono { font-size: 11px; color: var(--dim); }
+  .fine { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
 
   /* ---- sections ---- */
   section { padding: 44px 0 8px; }
@@ -123,21 +91,16 @@
     border: 1px solid var(--line); border-radius: 14px;
     padding: 22px 24px; margin-top: 8px;
   }
+  .strip + .strip { margin-top: 14px; }
   .strip h3 { font-size: 17px; margin-bottom: 6px; }
   .strip p { font-size: 14px; color: var(--dim); max-width: 68ch; }
   .strip b { color: var(--ink); font-weight: 600; }
 
-  /* ---- workshop footer ---- */
-  footer { padding: 60px 0 48px; }
-  .hangar { border-top: 1px solid var(--line); padding-top: 28px; }
-  .hangar .mono.h { font-size: 11px; color: var(--dim); margin-bottom: 14px; }
-  .works {
-    display: grid; gap: 4px 28px;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  footer { padding: 56px 0 48px; }
+  .colophon {
+    border-top: 1px solid var(--line); padding-top: 24px;
+    font-size: 12.5px; color: var(--dim);
   }
-  .work { font-size: 12.5px; color: var(--dim); padding: 4px 0; }
-  .work b { color: var(--ink); font-weight: 600; }
-  .colophon { margin-top: 30px; font-size: 11.5px; color: var(--dim); opacity: .8; }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -145,38 +108,21 @@
 <body>
 
 <header class="wrap">
-  <div class="pass">
-    <div class="pass-strip mono">
-      <span>Flight <b>SP-015</b></span>
-      <span>Carrier <b>Arritos</b></span>
-      <span>Seats <b>14A + 14B</b></span>
-      <span>Alt <b>38,000 ft</b></span>
-      <span>Wi-Fi <b>Not required</b></span>
-    </div>
-    <div class="pass-main">
-      <span class="plane" aria-hidden="true">✈️</span>
-      <h1>SkyPlay</h1>
-      <p class="tagline">Two phones. No internet. Game on.</p>
-      <p class="sub">Fifteen games played phone-to-phone over Bluetooth —
-        Android and iPhone, in airplane mode, from Risk to heads-up poker.</p>
-      <div class="cta-row">
-        <a class="btn btn-amber" href="SkyPlay.apk" download>Download for Android</a>
-        <a class="btn btn-ghost" href="#games">See the games</a>
-      </div>
-      <p class="fine">v0.1 · ~52 MB · Android 8+ · free, no ads, no accounts
-        · iPhone build finished, App Store next</p>
-    </div>
-    <hr class="perf">
-    <div class="pass-foot">
-      <span class="mono">Boarding group 1 · Gate B-LE</span>
-      <div class="barcode" aria-hidden="true"></div>
-    </div>
+  <span class="plane" aria-hidden="true">✈️</span>
+  <h1>SkyPlay</h1>
+  <p class="tagline">Two phones. No internet. Game on.</p>
+  <p class="sub">Fifteen games played phone-to-phone over Bluetooth —
+    in airplane mode, from Risk to heads-up poker.</p>
+  <div class="cta-row">
+    <a class="btn btn-amber" href="SkyPlay.apk" download>Download for Android</a>
+    <a class="btn btn-ghost" href="#games">See the games</a>
   </div>
+  <p class="fine">~52 MB · Android 8+ · free, no ads, no accounts</p>
 </header>
 
 <section class="wrap" id="games">
-  <p class="eyebrow mono">In the seatback</p>
-  <h2>Fifteen games, one cabin</h2>
+  <p class="eyebrow mono">The lineup</p>
+  <h2>Fifteen games, two phones</h2>
   <div class="games">
     <div class="game"><span class="e">🌍</span><div class="n">Risk</div><div class="d">Full classic rules, 2-player variant</div></div>
     <div class="game"><span class="e">🎖️</span><div class="n">Stratego</div><div class="d">40 hidden pieces, capture the flag</div></div>
@@ -197,57 +143,52 @@
 </section>
 
 <section class="wrap">
-  <p class="eyebrow mono">Boarding</p>
+  <p class="eyebrow mono">How it works</p>
   <h2>Playing in three steps</h2>
   <div class="steps">
     <div class="step">
       <span class="k mono">Step 1</span>
       <h3>Install on two phones</h3>
-      <p>Download the APK, tap it, allow the install. Do it before takeoff
-         or receive it mid-air — SkyPlay can beam itself to a seatmate over
-         Quick Share, no internet involved.</p>
+      <p>Download the APK, tap it, allow the install. Do it ahead of time
+         or send it across on the spot — SkyPlay can beam itself to another
+         phone over Quick Share, no internet involved.</p>
     </div>
     <div class="step">
       <span class="k mono">Step 2</span>
       <h3>Host &amp; join over Bluetooth</h3>
       <p>Airplane mode is fine — just switch Bluetooth back on. One phone
          taps <b>Host</b>, the other <b>Join</b>, and they find each other
-         in seconds. Every game also has a practice AI for solo rows.</p>
+         in seconds. Every game also has a practice AI for playing solo.</p>
     </div>
     <div class="step">
       <span class="k mono">Step 3</span>
-      <h3>Settle it before landing</h3>
-      <p>Wins, losses, chip counts and head-to-head grudges are kept on
-         your phone. Rematch is one tap. Seat 14B never stood a chance.</p>
+      <h3>Keep score</h3>
+      <p>Wins, losses, chip counts and head-to-head records are kept on
+         your phone. Rematch is one tap.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap">
   <div class="strip">
-    <h3>Got SkyPlay from a stranger at 38,000 feet?</h3>
+    <h3>Someone hand you SkyPlay?</h3>
     <p>That's the intended way. Open the app, tap <b>Pass it on</b>, and
-       beam it to the next row when you land a win. iPhones can't install
-       apps outside the App Store, so Apple friends should bookmark this
-       page for the App Store release.</p>
+       send it to the next person — no store, no signal, no accounts.</p>
+  </div>
+  <div class="strip">
+    <h3>Playing with an iPhone</h3>
+    <p>Apple only allows installs through the App Store — so the Android
+       phone hands the game over instead. Tap <b>Play with an iPhone</b>,
+       show the QR code, and the iPhone plays in Safari with nothing to
+       install. <b>Two iPhones</b> works too: any Android nearby runs the
+       table and the two of them play each other through it. Still no
+       internet — the phones only need to be on the same hotspot.</p>
   </div>
 </section>
 
 <footer class="wrap">
-  <div class="hangar">
-    <p class="mono h">Also taxiing in the Arritos workshop</p>
-    <div class="works">
-      <div class="work"><b>Predict</b> — market intelligence that trades while you sleep</div>
-      <div class="work"><b>Vision</b> — one TV, every camera at once</div>
-      <div class="work"><b>WiFi Vision</b> — see your Wi-Fi through the camera</div>
-      <div class="work"><b>Golf</b> — a launch monitor in your pocket</div>
-      <div class="work"><b>Estate</b> — deal flow, underwritten automatically</div>
-      <div class="work"><b>Fashion</b> — an AR fitting room for real stores</div>
-      <div class="work"><b>Conversion</b> — always-on systems for local business</div>
-    </div>
-    <p class="colophon">SkyPlay is built and flown by Arritos. No ads, no
-       tracking, no servers — your games never leave the row.</p>
-  </div>
+  <p class="colophon">SkyPlay is built by Arritos. No ads, no tracking,
+     no servers — your games never leave the table.</p>
 </footer>
 
 </body>
